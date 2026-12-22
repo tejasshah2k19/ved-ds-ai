@@ -1,0 +1,323 @@
+Chapter 1: Introduction & Series
+Questions 1–15 | Beginner1. Create a Pandas Series containing the marks of five students.
+2. Create a Series using a Python list containing 10 employee salaries.
+3. Create a Series using a dictionary with product names as keys and prices as values.
+4. Create a Series with custom indexes representing five customer names.
+5. Find the sum, mean, minimum and maximum values of a Series.
+6. Find the index labels and values of a Series.
+7. Access the salary of a particular employee using its index label.
+8. Select the first three and last three elements of a Series.
+9. Filter a Series to display values greater than 30,000.
+10. Find the number of elements and data type of a Series.
+11. Multiply every element of a Series by 1.18.
+12. Create two Series and perform addition using index alignment.
+13. Find the unique values and their frequency using unique() and value_counts().
+14. Find the index label of the highest and lowest values using idxmax() and idxmin().
+15. Convert the Sales column of the retail dataset into a Series and calculate its statistical summary.
+Chapter 2: DataFrame Fundamentals
+Questions 16–30 | Beginner16. Create a DataFrame using a dictionary containing employee names, departments and salaries.
+17. Create a DataFrame using a list of lists containing five student records.
+18. Load sales.csv and display the first five records.
+19. Display the last ten records of the dataset.
+20. Find the number of rows and columns using shape.
+21. Display all column names using columns.
+22. Display the index of the DataFrame.
+23. Find the data type of every column.
+24. Display complete information about the dataset using info().
+25. Generate a statistical summary of all numerical columns using describe().
+26. Create a new column named Total_Amount by multiplying Quantity and Price.
+27. Create a new column named Discount_Amount.
+28. Rename Customer to Customer_Name and Price to Unit_Price.
+29. Remove the Payment and Status columns from a copy of the DataFrame.
+30. Set Order_ID as the index and then restore the original index.
+Chapter 3: Filtering & Selection
+Questions 31–45 | Beginner to Intermediate31. Select only the Customer, Product and Sales columns.
+32. Select the first ten rows using iloc.
+33. Select rows from index 5 to index 15 using iloc.
+34. Select the first five rows and first four columns using iloc.
+35. Select all orders placed by Amit.
+36. Display all customers from Gujarat.
+37. Display all orders where Sales is greater than 30,000.
+38. Display Electronics category orders with Sales greater than 40,000.
+39. Display orders where the city is Ahmedabad or Surat.
+40. Display orders where Quantity is between 3 and 7.
+41. Use isin() to select Electronics and Furniture categories.
+42. Use query() to display delivered orders with a discount of 10%.
+43. Display orders where the customer name starts with A.
+44. Select all orders except those having Cancelled status.
+45. Use loc to update the discount to 15% for all Electronics orders.
+Chapter 4: Sorting & Ranking
+Questions 46–60 | Beginner to Intermediate46. Sort the dataset by Sales in ascending order.
+47. Sort the dataset by Sales in descending order.
+48. Sort the dataset by Customer name alphabetically.
+49. Sort by Category and then by Sales in descending order.
+50. Sort by State in ascending order and Quantity in descending order.
+51. Display the top five orders based on Sales using nlargest().
+52. Display the bottom five orders based on Sales using nsmallest().
+53. Find the three highest-priced products.
+54. Create a new column named Sales_Rank using rank().
+55. Rank orders based on Sales, with the highest Sales receiving rank 1.
+56. Perform ranking using the dense method.
+57. Perform ranking using the min method and compare the results.
+58. Sort the DataFrame based on its index in descending order.
+59. Display the top five orders based on Quantity and Price.
+60. Rank orders separately within each Category.
+Chapter 5: Missing Values
+Questions 61–90 | Important practical chapterCreate the missing-value dataset
+Before starting these questions, execute the following code.
+df = pd.read_csv("sales.csv")df.loc[[1, 4, 8, 12], "Price"] = np.nandf.loc[[2, 6, 10], "Quantity"] = np.nandf.loc[[3, 7, 11], "Discount"] = np.nandf.loc[[0, 5, 9], "City"] = np.nandf.loc[[4, 13, 18], "Payment"] = np.nandf.loc[[2, 14], "Sales"] = np.nandf.loc[[6, 16], "Category"] = np.nandf.to_csv("sales_missing.csv", index=False)
+
+
+Use sales_missing.csv for the following questions. Start with a fresh copy for each question unless instructed otherwise.
+Missing-value detection
+61. Identify all missing values in the DataFrame using isnull().
+62. Count missing values in each column.
+63. Count the total number of missing values in the entire dataset.
+64. Identify columns that contain at least one missing value.
+65. Display only rows containing missing values.
+66. Display rows where the Price column contains missing values.
+67. Calculate the percentage of missing values in each column.
+68. Identify columns that do not contain any missing values.
+69. Find the column containing the maximum number of missing values.
+70. Use notnull() to identify records with valid Sales values.
+Removing missing values
+71. Remove all rows containing any missing value using dropna().
+72. Remove columns containing missing values.
+73. Remove rows where Price is missing.
+74. Remove rows where either Quantity or Sales is missing.
+75. Remove rows only when both Price and Discount are missing.
+76. Remove rows containing more than two missing values.
+77. Use dropna() with the thresh parameter to retain rows with at least 10 non-null values.
+78. Remove rows where both City and Payment are missing using subset.
+Filling missing values
+79. Fill missing Price values with 10,000.
+80. Fill missing Quantity values with the mean of Quantity.
+81. Fill missing Discount values with the median of Discount.
+82. Fill missing City values with the most frequently occurring city.
+83. Fill missing Payment values with "Unknown".
+84. Fill missing Category values with "Other".
+85. Fill missing Sales values with the mean Sales amount.
+86. Fill missing Price values using forward fill (ffill).
+87. Fill missing Quantity values using backward fill (bfill).
+88. Fill missing Price values using the mean Price of each respective Category.
+89. Calculate missing Sales values using Quantity * Price * (1 - Discount / 100), after handling missing input values.
+90. Handle all missing values using different techniques for numerical and categorical columns, and verify that no missing values remain.
+Chapter 6: Duplicates & Replace
+Questions 91–115 | Important practical chapterCreate the duplicate-value dataset
+df = pd.read_csv("sales.csv")df = pd.concat(    [df, df.iloc[[0, 2, 5, 8, 12, 15]]],    ignore_index=True)df.to_csv("sales_duplicates.csv", index=False)
+
+
+Use sales_duplicates.csv for the following questions.
+Duplicate handling
+91. Identify duplicate rows using duplicated().
+92. Count the total number of duplicate rows.
+93. Display only duplicate records.
+94. Remove all duplicate rows using drop_duplicates().
+95. Remove duplicates while keeping the first occurrence.
+96. Remove duplicates while keeping the last occurrence.
+97. Remove all occurrences of duplicated rows using keep=False.
+98. Identify duplicate records based only on Order_ID.
+99. Identify repeated customer names using the Customer column.
+100. Remove duplicate customers while keeping their first order.
+101. Remove duplicates based on the combination of Customer and Product.
+102. Find customers who have placed more than one order using value_counts().
+103. Compare the number of rows before and after removing duplicates.
+104. Remove duplicates and reset the index without creating an additional index column.
+Replace operations
+105. Replace "Pending" with "Processing" in the Status column.
+106. Replace "Cash" with "Cash Payment" in the Payment column.
+107. Replace "Ahmedabad" with "Amdavad" in the City column.
+108. Replace both "Pending" and "Cancelled" with "Not Completed".
+109. Replace "UPI" with "Online" and "Card" with "Digital Card" using a dictionary.
+110. Replace all occurrences of "Furniture" with "Home Furniture".
+111. Replace all zero values in numerical columns with NaN.
+112. Replace missing values with "Unknown" in the City column.
+113. Replace all discounts of 20 with 25.
+114. Replace negative numerical values with zero, after manually introducing negative values in Quantity.
+115. Standardize inconsistent category names using replace().
+Use this example for Question 115:
+df["Category"] = df["Category"].replace({    "electronics": "Electronics",    "ELECTRONICS": "Electronics",    "furniture": "Furniture",    "CLOTHING": "Clothing"})
+
+
+Modify a few category values before performing the operation.
+Chapter 7: Apply, Map & Lambda
+Questions 116–140 | Important practical chapterApply method
+116. Use apply() to increase all product Prices by 10%.
+117. Use apply() to calculate GST at 18% on every Sales value.
+118. Create a column named GST_Amount using a custom function.
+119. Create a column named Final_Amount by adding GST to Sales.
+120. Use apply() to convert all Customer names to uppercase.
+121. Use apply() to calculate the length of every Product name.
+122. Create a column named Sales_Level using a custom function.
+Conditions:
+- Sales ≥ 50,000: High
+- Sales ≥ 20,000 and below 50,000: Medium
+- Sales below 20,000: Low
+123. Create a column named Quantity_Status using apply().
+
+Conditions:
+- Quantity ≥ 10: Bulk
+- Quantity ≥ 5: Medium
+- Otherwise: Small
+124. Create a column named Discount_Type using a custom function.
+
+Conditions:
+- Discount ≥ 15: High Discount
+- Discount ≥ 10: Medium Discount
+- Otherwise: Low Discount
+125. Use apply() with axis=1 to calculate Sales using Quantity, Price and Discount.
+126. Use apply() with axis=1 to calculate the total amount before discount.
+127. Create a column named Profit assuming profit is 20% of Sales.
+128. Use apply() to calculate the sum of all numerical columns.
+
+
+Map method
+129. Use map() to convert Payment methods into short codes.
+payment_map = {    "UPI": "P01",    "Cash": "P02",    "Card": "P03"}
+
+
+130. Map Category names to category codes.
+category_map = {    "Electronics": "E01",    "Furniture": "F01",    "Clothing": "C01"}
+
+
+131. Map Status values to numerical codes.
+status_map = {    "Delivered": 1,    "Pending": 2,    "Cancelled": 3}
+
+
+132. Use map() to assign a sales commission percentage to each Category.
+commission = {    "Electronics": 0.10,    "Furniture": 0.08,    "Clothing": 0.05}
+
+
+133. Use map() with a function to convert all City names to lowercase.
+Lambda functions
+134. Use a lambda function to increase Sales by 12%.
+135. Use a lambda function to calculate 5% commission on Sales.
+136. Create a new column named Price_Level using lambda.
+Conditions:
+- Price ≥ 20,000: Expensive
+- Price ≥ 10,000: Moderate
+- Otherwise: Affordable
+137. Use lambda to create a column named Order_Type.
+
+Conditions:
+- Quantity ≥ 5: Wholesale
+- Otherwise: Retail
+138. Use lambda with apply(axis=1) to calculate the discount amount.
+139. Use lambda to extract the first three characters of each Customer name.
+140. Use lambda with apply(axis=1) to create a column named Priority.
+Conditions:
+- Delivered and Sales ≥ 40,000: Premium
+- Pending: Follow Up
+- Cancelled: Cancelled
+- Otherwise: Regular
+Chapter 8: CSV & Excel
+Questions 141–165 | File handling practicalsCSV operations
+141. Read sales.csv using pd.read_csv().
+142. Read only the Customer, City, Product and Sales columns from the CSV file.
+143. Read only the first ten rows using the nrows parameter.
+144. Read the CSV file while skipping the first three data rows.
+145. Save the complete DataFrame into a new file named sales_backup.csv.
+146. Save the DataFrame without the index column.
+147. Export only Electronics orders into electronics_sales.csv.
+148. Export only Delivered orders into delivered_orders.csv.
+149. Export all orders with Sales greater than 30,000 into high_value_orders.csv.
+150. Export Gujarat and Maharashtra orders into two separate CSV files.
+151. Load sales_missing.csv, handle all missing values and save it as sales_cleaned.csv.
+152. Load sales_duplicates.csv, remove duplicate records and save it as sales_unique.csv.
+153. Append five new orders to an existing CSV file without repeating the header.
+154. Read a semicolon-separated CSV file using the sep parameter.
+Example data:
+Order_ID;Customer;Product;Sales
+201;Amit;Laptop;50000
+202;Neha;Mobile;20000
+203;Raj;Chair;2500
+
+
+155. Read a CSV file and convert the Price column into floating-point data type using dtype.
+Excel operations
+156. Convert sales.csv into an Excel file named sales.xlsx.
+157. Read data from sales.xlsx using pd.read_excel().
+158. Create an Excel file with three sheets named Electronics, Furniture and Clothing.
+159. Export each Category's records into its respective Excel sheet using ExcelWriter.
+160. Read only the Electronics sheet from the Excel file.
+161. Read all sheets from an Excel workbook using sheet_name=None.
+162. Export the top five Sales records into top_sales.xlsx.
+163. Export the missing-value count of each column into an Excel file.
+164. Create an Excel workbook containing the following sheets:
+- All Orders
+- Delivered Orders
+- Pending Orders
+- Cancelled Orders
+165. Create a complete Excel sales report containing:
+- Original dataset
+- Cleaned dataset
+- High-value orders
+- Category-wise sales summary
+- State-wise sales summary
+Chapter 9: GroupBy & Aggregations
+Questions 166–200 | Intermediate and advanced practicalsBasic GroupBy operations
+166. Calculate the total Sales of each Category using groupby().
+167. Calculate the total Sales of each State.
+168. Calculate the total Sales of each City.
+169. Calculate the total Quantity sold for each Product.
+170. Calculate the average Sales of each Category.
+171. Calculate the average Price of each Product.
+172. Find the maximum Sales amount in each State.
+173. Find the minimum Sales amount in each Category.
+174. Count the number of orders in each Category.
+175. Count the number of orders placed by each Customer.
+Multiple grouping
+176. Calculate total Sales for each combination of State and Category.
+177. Calculate total Quantity for each combination of City and Product.
+178. Calculate total Sales for each combination of Category and Payment method.
+179. Count orders for each combination of State and Status.
+180. Calculate average Discount for each combination of Category and State.
+181. Calculate total Sales for each Customer and Category.
+182. Find the total Quantity sold for each Product in every State.
+183. Count Delivered, Pending and Cancelled orders for each Category.
+Aggregation using agg()
+184. Calculate the sum, mean, minimum and maximum Sales for each Category.
+185. Calculate the total Quantity and total Sales for each State.
+186. Calculate the average Price and average Discount for each Product.
+187. Calculate the total Sales, average Sales and number of orders for each City.
+188. Calculate multiple aggregations on different columns using a dictionary.
+Example structure:
+df.groupby("Category").agg({    "Quantity": "sum",    "Sales": ["sum", "mean", "max"],    "Price": "mean"})
+
+
+189. Use named aggregation to generate a report with the following columns:
+- Category
+- Total_Sales
+- Average_Sales
+- Total_Quantity
+- Order_Count
+190. Calculate the number of unique customers in each State using nunique().
+191. Find the number of unique products sold in each Category.
+192. Calculate the total Sales and maximum Discount for each Payment method.
+Intermediate GroupBy challenges
+193. Find the Category with the highest total Sales.
+194. Find the State with the lowest average Sales.
+195. Find the customer who has spent the most money across all orders.
+196. Find the top three States based on total Sales.
+197. Find the highest-selling Product based on Quantity within each Category.
+198. Calculate the percentage contribution of each Category to total Sales.
+199. Generate a summary report containing only Delivered orders, grouped by State and Category, with total Sales, total Quantity and order count.
+200. Create a complete business performance report using groupby() and agg().
+The final report must contain:
+Column	Calculation
+State	Grouping column
+Category	Grouping column
+Total_Orders	Count of Order_ID
+Total_Quantity	Sum of Quantity
+Total_Sales	Sum of Sales
+Average_Sales	Mean of Sales
+Maximum_Sales	Maximum Sales
+Minimum_Sales	Minimum Sales
+Average_Discount	Mean of Discount
+Unique_Customers	Unique Customer count
+Additional conditions:
+- Consider only Delivered orders.
+- Sort the report by Total_Sales in descending order.
+- Export the final report into business_performance.xlsx.
+
+
